@@ -1,11 +1,22 @@
-import styles from "./Button.module.css";
+// import styles from "./Button.module.css";
 
 function Button() {
+  //Cách 3:
+  const styles = {
+    backgroundColor: "hsl(200, 100%, 50%)",
+    color: "#fff",
+    padding: "10px 20px",
+    borderRadius: "5px",
+    border: "none",
+    cursor: "pointer",
+  };
   return (
     // cai style la cai import vo
     // cai styles.button thi cai button la cai ten class .button ma da style trong css do
     // cái hay là chỗ này nè: nó sẽ tự tạo tên class cho button style nên sẽ không sợ trùng nếu cùng tên: vd: <button class="_button_lvngo_1">Click me</button>
-    <button className={styles.button}>Click me</button>
+    // <button className={styles.button}>Click me</button>
+
+    <button className="" style={styles}>Click me</button>
   );
   /**
      tại sao kh dùng tên button mà dùng button.module.css:
@@ -38,7 +49,7 @@ function Button() {
         Button.module.css	    className={styles.button}
     */
 
-    /**
+  /**
      Cách thêm nhiều className:
      - 1 cái bao bự bao nhiều cái nhỏ vào
      <button className={`${styles.button} ${styles.primary} ${styles.rounded}`}>
@@ -59,7 +70,7 @@ function Button() {
     <Button type="danger" />
 
     - Dùng join(' ');
-    
+
     function Button({ type, rounded }) {
     const classNames = [
         styles.button,
