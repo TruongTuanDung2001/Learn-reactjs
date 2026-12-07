@@ -1,0 +1,76 @@
+import styles from "./Button.module.css";
+
+function Button() {
+  return (
+    // cai style la cai import vo
+    // cai styles.button thi cai button la cai ten class .button ma da style trong css do
+    // cái hay là chỗ này nè: nó sẽ tự tạo tên class cho button style nên sẽ không sợ trùng nếu cùng tên: vd: <button class="_button_lvngo_1">Click me</button>
+    <button className={styles.button}>Click me</button>
+  );
+  /**
+     tại sao kh dùng tên button mà dùng button.module.css:
+     C1: 
+        import './Button.css';
+
+        function Button() {
+            return <button className="button">Click</button>;
+        }
+
+        Đặc điểm:
+        - Class .button được sử dụng trên toàn ứng dụng.
+        - Các component khác có thể vô tình sử dụng trùng tên class.
+        - CSS có phạm vi global.
+
+    C2:
+        import styles from './Button.module.css';
+
+        function Button() {
+            return <button className={styles.button}>Click</button>;
+        }
+
+        Đặc điểm:
+        - Class được tự động tạo tên riêng khi build.
+        - Hạn chế xung đột CSS giữa các component.
+        - Có thể sử dụng cùng tên .button trong nhiều file CSS Module khác nhau.
+
+        Tên file	            Cách sử dụng
+        Button.css	            className="button"
+        Button.module.css	    className={styles.button}
+    */
+
+    /**
+     Cách thêm nhiều className:
+     - 1 cái bao bự bao nhiều cái nhỏ vào
+     <button className={`${styles.button} ${styles.primary} ${styles.rounded}`}>
+        Click me
+    </button>
+
+    - Dùng điều kiện:
+
+    function Button({ type }) {
+        return (
+            <button className={`${styles.button} ${type === 'primary' ? styles.primary : styles.danger}`}>
+                Click me
+            </button>
+        );
+    }
+    theo điều kiện type: 
+    <Button type="primary" />
+    <Button type="danger" />
+
+    - Dùng join(' ');
+    
+    function Button({ type, rounded }) {
+    const classNames = [
+        styles.button,
+        type === 'primary' ? styles.primary : styles.danger,
+        rounded ? styles.rounded : ''
+    ].join(' ');
+
+    return <button className={classNames}>Click me</button>;
+}
+
+*/
+}
+
+export default Button;
