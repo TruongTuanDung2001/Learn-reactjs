@@ -1,0 +1,25 @@
+.card{
+    border: 1px solid #000;
+    border-radius: 10px;
+    max-width: 200px;
+    text-align: center;
+    background-color: brown;
+    padding: 10px 0;
+    margin-top: 10px;
+}
+
+.card img{
+    width: 100px;
+    height: 100px;
+    border-radius: 6px;
+}
+
+.card .card-title{
+    color: #fff;
+    font-size: 20px;
+}
+
+.card .card-content{
+    color: #999;
+    font-size: 14px;
+}
