@@ -1,6 +1,6 @@
 // import styles from "./Button.module.css";
 
-function Button() {
+function Button({myFunc}) {
   //Cách 3:
   const styles = {
     backgroundColor: "hsl(200, 100%, 50%)",
@@ -16,7 +16,7 @@ function Button() {
     // cái hay là chỗ này nè: nó sẽ tự tạo tên class cho button style nên sẽ không sợ trùng nếu cùng tên: vd: <button class="_button_lvngo_1">Click me</button>
     // <button className={styles.button}>Click me</button>
 
-    <button className="" style={styles}>Click me</button>
+    <button className="" style={styles} onClick={myFunc}>Click me</button>
   );
   /**
      tại sao kh dùng tên button mà dùng button.module.css:

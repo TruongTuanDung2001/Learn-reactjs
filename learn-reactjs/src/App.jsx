@@ -5,12 +5,18 @@ import Card from "./Card.jsx";
 import Button from "./button/Button.jsx";
 import Student from "./Student.jsx";
 
-import './index.css';
-import './button.css';
-
+import "./index.css";
+import "./button.css";
+import { useState } from "react";
 
 function App() {
-  return(
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
     <>
       <Header />
       {/* <Button />
@@ -22,9 +28,12 @@ function App() {
 
       {/* Props */}
       <Student name="truong tuan dung" age={25} isStudent={true} />
+      <hr />
+      <div>This Count: {count}</div>
+      <Button myFunc={handleClick} />
       <Footer />
     </>
-  )
+  );
 }
 
 export default App;
