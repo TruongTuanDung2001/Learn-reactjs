@@ -31,6 +31,7 @@ function App() {
       <Student name="truong tuan dung" age={25} isStudent={true} />
 
       <UserGreeting isLoggedIn={true} username="GunD"/>
+      <UserGreeting  />
 
       <hr />
       <div>This Count: {count}</div>
