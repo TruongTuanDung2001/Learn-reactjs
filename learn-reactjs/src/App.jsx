@@ -21,7 +21,7 @@ function App() {
       <Card /> */}
 
       {/* Props */}
-      <Student name="truong tuan dung" age={25} isStudent={false} />
+      <Student name="truong tuan dung" age={25} isStudent={true} />
       <Footer />
     </>
   )

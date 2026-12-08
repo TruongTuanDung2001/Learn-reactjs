@@ -1,11 +1,11 @@
 
-function Student(props){
+function Student({name, age, isStudent}){
     return (
         <>
             <h1>Thong tin student</h1>
-            <p>Name: {props.name} </p>
-            <p>Age: {props.age} </p>
-            <p>Student: {props.isStudent ? "Yes" : "No"}</p>
+            <p>Name: {name} </p>
+            <p>Age: {age} </p>
+            <p>Student: {isStudent ? "Yes" : "No"}</p>
         </>
     )
 }
