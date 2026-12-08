@@ -30,7 +30,7 @@ function App() {
       {/* Props */}
       <Student name="truong tuan dung" age={25} isStudent={true} />
 
-      <UserGreeting isLoggedIn={false} username="GunD"/>
+      <UserGreeting isLoggedIn={true} username="GunD"/>
 
       <hr />
       <div>This Count: {count}</div>
