@@ -5,6 +5,7 @@ import Card from "./Card.jsx";
 import Button from "./button/Button.jsx";
 import Student from "./Student.jsx";
 import UserGreeting from "./UserGreeting.jsx";
+import List from "./List.jsx";
 
 import "./index.css";
 import "./button.css";
@@ -19,7 +20,7 @@ function App() {
 
   return (
     <>
-      <Header />
+      {/* <Header /> */}
       {/* <Button />
       <Food />
       <Card />
@@ -36,7 +37,11 @@ function App() {
       <hr />
       <div>This Count: {count}</div>
       <Button myFunc={handleClick} />
-      <Footer />
+
+      <hr />
+      <List />
+
+      {/* <Footer /> */}
     </>
   );
 }
