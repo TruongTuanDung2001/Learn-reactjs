@@ -13,13 +13,21 @@ function List(){
     fruits.sort((a, b) => a.calories - b.calories); // xắp xếp tăng dần theo số calories || NUMERIC
     fruits.sort((a, b) => b.calories - a.calories); // xắp xếp giảm dần theo số calories || REVERSE NUMERIC
 
-    //
+    //filter: lọc danh sách theo calories thỏa điều kiện
+    const lowCalFruits = fruits.filter(fruit => fruit.calories < 100); 
+    const highCalFruits = fruits.filter(fruit => fruit.calories >= 100);
 
+    //
     const listItems = fruits.map(fruit => <li key={fruit.id}>
             {fruit.name}: &nbsp; <b>{fruit.calories}</b>
         </li>);
 
-    return ( <ol>{listItems}</ol> )
+    return ( 
+        <>
+            <ol>{listItems}</ol>
+        </>
+
+     )
 }
 
 export default List;
