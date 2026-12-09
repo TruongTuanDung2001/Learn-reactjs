@@ -5,7 +5,15 @@ function List(){
                     {id: 3, name: "banana", calories: 105},
                     {id: 4, name: "coconut", calories: 187},
                     {id: 5, name: "pineapple", calories: 20}];
+    
+    //sort
+    fruits.sort((a, b) => a.name.localeCompare(b.name)); // xắp xếp mảng tăng dần theo name, localeCompare là so sánh chuỗi theo quy tắc ngôn ngữ || ALPHABETICAL
+    fruits.sort((a, b) => b.name.localeCompare(a.name)); // xắp xếp giảm dần || REVERSE ALPHABETICAL
 
+    fruits.sort((a, b) => a.calories - b.calories); // xắp xếp tăng dần theo số calories || NUMERIC
+    fruits.sort((a, b) => b.calories - a.calories); // xắp xếp giảm dần theo số calories || REVERSE NUMERIC
+
+    //
 
     const listItems = fruits.map(fruit => <li key={fruit.id}>
             {fruit.name}: &nbsp; <b>{fruit.calories}</b>
