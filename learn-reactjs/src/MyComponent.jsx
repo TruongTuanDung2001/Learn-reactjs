@@ -1,0 +1,35 @@
+import React, {useState} from "react";
+
+function MyComponent(){
+    const [name, setName] = useState("GunD");
+    const [age, setAge] = useState(0);
+
+    const updateName = () => {
+        setName("Truong Tuan Dung");
+    }
+
+    const incrementAge = () => {
+        //2 cách để thay đổi giá trị State
+        setAge(age + 1);
+        setAge(age => age + 1);
+
+        /*
+            Tại sao kh dùng được setAge( age++ );thay sau khi chạy ||| hay setAge( ++age ); thay xong mới chạy
+            vì age là state của react, như ở trên là vi phạm quy tắc mute state trức tiếp
+        */
+    }
+
+    return (
+        <>
+            <h1>Information user:</h1>
+
+            <p>Name: {name}</p>
+            <button onClick={updateName}>Set Name</button>
+
+            <p>Age: {age}</p>
+            <button onClick={incrementAge}>Set Age</button>
+        </>
+    )
+}
+
+export default MyComponent;
