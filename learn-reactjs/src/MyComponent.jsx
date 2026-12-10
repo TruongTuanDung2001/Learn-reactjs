@@ -3,6 +3,7 @@ import React, {useState} from "react";
 function MyComponent(){
     const [name, setName] = useState("GunD");
     const [age, setAge] = useState(0);
+    const [haveMonney, setHaveMoney] = useState(false);
 
     const updateName = () => {
         setName("Truong Tuan Dung");
@@ -19,6 +20,11 @@ function MyComponent(){
         */
     }
 
+    const toggleHaveMoney = () => {
+        // cái '!' sử dụng được nha, để nó nghịch lại cái true or false thôi, không phải sợ mute state.
+        setHaveMoney(!haveMonney);
+    }
+
     return (
         <>
             <h1>Information user:</h1>
@@ -28,6 +34,9 @@ function MyComponent(){
 
             <p>Age: {age}</p>
             <button onClick={incrementAge}>Set Age</button>
+
+            <p>Have monney: {haveMonney ? "Yes" : "No"}</p>
+            <button onClick={toggleHaveMoney}>Check Money Now .</button>
         </>
     )
 }
