@@ -4,6 +4,17 @@ function Button({ myFunc }) {
     const handleClick = () => console.log("Clicked");
     const handleClick2 = (name) => console.log(name, ": was clicked");
     
+    //
+    let count = 0;
+    const checkClick = (name) => {
+        if(count < 3){
+            count++;
+            console.log(`${name} was clicked ${count} time/s`);
+        }else{
+            console.log(`${name} was stopped !!!`);
+        }
+    }
+
   //Cách 3:
   const styles = {
     backgroundColor: "hsl(200, 100%, 50%)",
@@ -27,6 +38,7 @@ function Button({ myFunc }) {
         <button style={styles} onClick={handleClick}>Click me</button>
         {/* nếu truyền tham số thì phải "() => " để nó return mới được */}
         <button style={styles} onClick={() => handleClick2("truong tuan dung")}>Click me 2</button>
+        <button style={styles} onClick={() => checkClick("truong tuan dung")}>Check clicked</button>
     </>
   );
   /**
