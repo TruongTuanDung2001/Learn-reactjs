@@ -14,6 +14,23 @@ import { useState } from "react";
 function App() {
   const [count, setCount] = useState(0);
 
+  // Truyền props qua list
+  const fruits = [
+    { id: 1, name: "apple", calories: 95 },
+    { id: 2, name: "orange", calories: 45 },
+    { id: 3, name: "banana", calories: 105 },
+    { id: 4, name: "coconut", calories: 187 },
+    { id: 5, name: "pineapple", calories: 20 },
+  ];
+
+  const vegetables = [
+    { id: 6, name: "potatoes", calories: 110 },
+    { id: 7, name: "celery", calories: 15 },
+    { id: 8, name: "carrots", calories: 25 },
+    { id: 9, name: "corn", calories: 63 },
+    { id: 10, name: "broccoli", calories: 50 },
+  ];
+
   function handleClick() {
     setCount(count + 1);
   }
@@ -31,15 +48,16 @@ function App() {
       {/* Props */}
       <Student name="truong tuan dung" age={25} isStudent={true} />
 
-      <UserGreeting isLoggedIn={true} username="GunD"/>
-      <UserGreeting  />
+      <UserGreeting isLoggedIn={true} username="GunD" />
+      <UserGreeting />
 
       <hr />
       <div>This Count: {count}</div>
       <Button myFunc={handleClick} />
 
       <hr />
-      <List />
+      <List items={fruits} category="Fruits" />
+      <List items={vegetables} category="Vegetables" />
 
       {/* <Footer /> */}
     </>
