@@ -15,6 +15,20 @@ function Button({ myFunc }) {
         }
     }
 
+    //
+    let countChange = 0;
+    const changeContent = (e) => {
+        if(countChange === 0){
+            e.target.textContent = "Dung dep trai da den day.";
+            e.target.style.background = "red";
+            countChange++;
+        }else{
+            e.target.textContent = "Dung dep trai da di chuyen roi.";
+            e.target.style.background = "hsl(200, 100%, 50%)";
+            countChange--;
+        }
+    }
+
   //Cách 3:
   const styles = {
     backgroundColor: "hsl(200, 100%, 50%)",
@@ -39,6 +53,7 @@ function Button({ myFunc }) {
         {/* nếu truyền tham số thì phải "() => " để nó return mới được */}
         <button style={styles} onClick={() => handleClick2("truong tuan dung")}>Click me 2</button>
         <button style={styles} onClick={() => checkClick("truong tuan dung")}>Check clicked</button>
+        <button style={styles} onClick={changeContent}>Change Content</button>
     </>
   );
   /**
