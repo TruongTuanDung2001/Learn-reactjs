@@ -1,7 +1,10 @@
 // import styles from "./Button.module.css";
 
 function Button({ myFunc }) {
-    const handleClick = () => console.log("Clicked");
+    const handleClick = () => {
+        myFunc();
+        console.log("Clicked");
+    };
     const handleClick2 = (name) => console.log(name, ": was clicked");
     
     //

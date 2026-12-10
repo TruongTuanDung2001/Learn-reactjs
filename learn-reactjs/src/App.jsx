@@ -7,6 +7,7 @@ import Student from "./Student.jsx";
 import UserGreeting from "./UserGreeting.jsx";
 import List from "./List.jsx";
 import MyComponent from "./MyComponent.jsx";
+import Counter from "./Counter.jsx";
 
 import "./index.css";
 import "./button.css";
@@ -58,6 +59,9 @@ function App() {
 
       <hr />
       <MyComponent />
+
+      <hr />
+      <Counter />
 
       <hr />
       {/* && có nghĩa là 2 bên là có bên nào false thì sẽ là false
