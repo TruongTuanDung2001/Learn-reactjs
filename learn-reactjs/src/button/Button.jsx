@@ -1,6 +1,9 @@
 // import styles from "./Button.module.css";
 
-function Button({myFunc}) {
+function Button({ myFunc }) {
+    const handleClick = () => console.log("Clicked");
+    const handleClick2 = (name) => console.log(name, ": was clicked");
+    
   //Cách 3:
   const styles = {
     backgroundColor: "hsl(200, 100%, 50%)",
@@ -9,6 +12,7 @@ function Button({myFunc}) {
     borderRadius: "5px",
     border: "none",
     cursor: "pointer",
+    margin: "10px",
   };
   return (
     // cai style la cai import vo
@@ -16,7 +20,14 @@ function Button({myFunc}) {
     // cái hay là chỗ này nè: nó sẽ tự tạo tên class cho button style nên sẽ không sợ trùng nếu cùng tên: vd: <button class="_button_lvngo_1">Click me</button>
     // <button className={styles.button}>Click me</button>
 
-    <button className="" style={styles} onClick={myFunc}>Click me</button>
+    // <button className="" style={styles} onClick={myFunc}>Click me</button>
+
+    // Click event
+    <>
+        <button style={styles} onClick={handleClick}>Click me</button>
+        {/* nếu truyền tham số thì phải "() => " để nó return mới được */}
+        <button style={styles} onClick={() => handleClick2("truong tuan dung")}>Click me 2</button>
+    </>
   );
   /**
      tại sao kh dùng tên button mà dùng button.module.css:
