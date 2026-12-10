@@ -56,8 +56,11 @@ function App() {
       <Button myFunc={handleClick} />
 
       <hr />
-      <List items={fruits} category="Fruits" />
-      <List items={vegetables} category="Vegetables" />
+      {fruits.length > 0 ? <List items={fruits} category="Fruits" /> : null}
+      {fruits.length > 0 ? <List items={vegetables} category="Vegetable" /> : null}
+
+      {/* <List items={fruits} category="Fruits" /> */}
+      {/* <List items={vegetables} category="Vegetables" /> */}
 
       {/* <Footer /> */}
     </>
