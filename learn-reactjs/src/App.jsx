@@ -56,8 +56,24 @@ function App() {
       <Button myFunc={handleClick} />
 
       <hr />
-      {fruits.length > 0 ? <List items={fruits} category="Fruits" /> : null}
-      {fruits.length > 0 ? <List items={vegetables} category="Vegetable" /> : null}
+      {/* && có nghĩa là 2 bên là có bên nào false thì sẽ là false
+      true - false => false || false - true => false || true - true => true || false - false => false
+      - Giờ mình tưởng tượng cái về phải <List /> là true vì nó là 1 component đúng, thì chỉ cần về trái điều kiện là true thì kết quả là true, nếu bên trái là false thì bên phải là false
+        vd: 
+        console.log(true && "Hello");  // Hello
+
+        console.log(false && "Hello"); // false
+
+        console.log(10 && "Hello");    // Hello
+
+        console.log(0 && "Hello");     // 0
+
+        ==> {isLoggedIn && <h1>Welcome User!</h1>}
+      */}
+      {fruits.length > 0 && <List items={fruits} category="Fruits" />}
+      {fruits.length > 0 ? (
+        <List items={vegetables} category="Vegetable" />
+      ) : null}
 
       {/* <List items={fruits} category="Fruits" /> */}
       {/* <List items={vegetables} category="Vegetables" /> */}
