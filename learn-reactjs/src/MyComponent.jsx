@@ -25,6 +25,10 @@ function MyComponent(){
         setHaveMoney(!haveMonney);
     }
 
+    //
+    function handleNameChange(event){
+        setName(event.target.value);
+    }
     return (
         <>
             <h1>Information user:</h1>
@@ -37,6 +41,11 @@ function MyComponent(){
 
             <p>Have monney: {haveMonney ? "Yes" : "No"}</p>
             <button onClick={toggleHaveMoney}>Check Money Now .</button>
+
+            <div className="input">
+                <input type="text" value={name} onChange={handleNameChange} />
+                <p>Name: {name}</p>
+            </div>
         </>
     )
 }
