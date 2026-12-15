@@ -99,6 +99,13 @@ function MyComponent(){
     // Cái chỗ event là để lấy sự kiện của đối tượng chạy hàm, có thể để tên khác như red.target.value vẫn sử dụng được nhưng nên để là e hoặc event
     // Nếu để 2 đối tượng (event, property) thì event vẫn chạy như bình thường, còn property là để thay đổi giá trị.
 
+
+    // Update array
+    const [foods, setFoods] = useState(["Banana", "Apple", "Orange"]);
+
+    
+
+
     return (
         <>
             <h1>Information user:</h1>
@@ -151,6 +158,13 @@ function MyComponent(){
                 <input type="text" value={car.make} onChange={handleMakeChange} />  <br />
                 <input type="text" value={car.model} onChange={handleModelChange} /> <br />
             </div>
+
+            {/* update array */}
+            <h1>Update Array</h1>
+            <h2>List of food</h2>
+            <ul>
+                {foods.map((f, i) => (<li key={i}>{f}</li>))}
+            </ul>
         </>
     )
 }
