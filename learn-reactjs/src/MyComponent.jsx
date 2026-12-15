@@ -72,7 +72,12 @@ function MyComponent(){
     function handleYearsChange(event){
 
         // giá trị thẻ input thay đổi thì cập nhật state
-        setCar({...car, years: event.target.value});
+        setCar(c => ({...c, years: event.target.value}));
+        // c là state chuyền vào, ...c là tách từng phần tử
+        // years: event.target.value là gán giá trị tartget vào years
+
+        // nếu không muốn dùng dấu ngoặc ()
+        // setCar(c => {return {...c, years: event.target.value}});
 
         // tách {} car ra từng phần tử => ghi đè thuộc tính years.
         // setCar({...car, years: 2027});
@@ -80,11 +85,15 @@ function MyComponent(){
     }
 
     function handleMakeChange(event){
-        setCar({...car, make: event.target.value});
+        setCar(c => ({...c, make: event.target.value}));
+
+        // setCar({...car, make: event.target.value});
     }
 
     function handleModelChange(event){
-        setCar({...car, model: event.target.value});
+        setCar(c => {return {...c, model: event.target.value}});
+
+        // setCar({...car, model: event.target.value});
     }
 
     // Cái chỗ event là để lấy sự kiện của đối tượng chạy hàm, có thể để tên khác như red.target.value vẫn sử dụng được nhưng nên để là e hoặc event
