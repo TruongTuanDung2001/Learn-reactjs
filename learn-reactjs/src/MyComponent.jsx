@@ -103,16 +103,30 @@ function MyComponent(){
     // Update array
     const [foods, setFoods] = useState(["Banana", "Apple", "Orange"]);
 
+    //
     function handleAddFood(){
         const newFood = document.getElementById("foodInput").value;
         setFoods(f => ([...f, newFood]));
         document.getElementById("foodInput").value = "";
     }
 
+    //
     function handleSubmitInput(event){
         if(event.key === "Enter"){
             handleAddFood();
         }
+    }
+
+    //
+    function handleRemoveFood(index){
+        // element là các phần tử con của mảng food
+        // i là vị trí của element đó trong mảng
+        // còn 1 biến array nữa là mảng ban đầu đang được duyệt
+        
+        // * như bên dưới kh cần dùng element thì để _ có nghĩa là giá trị kh sử dụng đến
+        // filter là lọc mảng trả về mảng mới với các phần thử thỏa điều kiện là true
+        setFoods(foods.filter((_, i) => i !== index));
+        // setFoods( foods.filter((element, i) => i !== index) );
     }
 
     return (
@@ -172,7 +186,11 @@ function MyComponent(){
             <h1>Update Array</h1>
             <h2>List of food</h2>
             <ul>
-                {foods.map((f, i) => (<li key={i}>{f}</li>))}
+                {/* Khi gọi hàm cần truyền tham số vào thì dùng arrow function, react sẽ nhận 1 hàm callback và sẽ chạy khi click */}
+                {/* Viết như này là chỉ tạo ra hàm mới chứ chưa chạy */}
+                {foods.map((f, i) => (<li key={i} onClick={() => handleRemoveFood(i)} > {f} </li>))}
+
+                {/* khi gọi hàm không cần tham số thì kh cần arrow Function */}
                 <input type="text" id="foodInput" onKeyDown={handleSubmitInput} />
                 <button onClick={handleAddFood}>Add food</button>
             </ul>
