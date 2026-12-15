@@ -59,6 +59,37 @@ function MyComponent(){
         setShipping(event.target.value);
     }
 
+    // Update object
+    const [car, setCar] = useState(
+        {
+            years: 2022, 
+            make: "Ford",
+            model: "Mustang"
+        }
+    );
+
+    //
+    function handleYearsChange(event){
+
+        // giá trị thẻ input thay đổi thì cập nhật state
+        setCar({...car, years: event.target.value});
+
+        // tách {} car ra từng phần tử => ghi đè thuộc tính years.
+        // setCar({...car, years: 2027});
+        
+    }
+
+    function handleMakeChange(event){
+        setCar({...car, make: event.target.value});
+    }
+
+    function handleModelChange(event){
+        setCar({...car, model: event.target.value});
+    }
+
+    // Cái chỗ event là để lấy sự kiện của đối tượng chạy hàm, có thể để tên khác như red.target.value vẫn sử dụng được nhưng nên để là e hoặc event
+    // Nếu để 2 đối tượng (event, property) thì event vẫn chạy như bình thường, còn property là để thay đổi giá trị.
+
     return (
         <>
             <h1>Information user:</h1>
@@ -101,6 +132,15 @@ function MyComponent(){
                     Delivery
                 </label>
                 <p>Shipping: {shipping}</p>
+
+
+            {/* update object */}
+                <h1>Update object</h1>
+                <p>Your favorite car is: {car.years} {car.make} {car.model}</p>
+
+                <input type="number" value={car.years} onChange={handleYearsChange} /> <br />
+                <input type="text" value={car.make} onChange={handleMakeChange} />  <br />
+                <input type="text" value={car.model} onChange={handleModelChange} /> <br />
             </div>
         </>
     )
