@@ -26,7 +26,7 @@ function MyComponent2(){
 
     //
     function handleRemoveCar(index){
-
+        setCars(c => c.filter((_, i) => i !== index));
     }
 
     //
@@ -50,7 +50,7 @@ function MyComponent2(){
         <div>
             <h2>List of Car Objects 2</h2>
             <ul>
-                {cars.map((car, i) => <li key={i}>Year: {car.year} - Make: {car.make} - Model: {car.model}</li>)}
+                {cars.map((car, i) => <li key={i} onClick={() => handleRemoveCar(i)} >Year: {car.year} - Make: {car.make} - Model: {car.model}</li>)}
             </ul>
 
             {/*  */}
