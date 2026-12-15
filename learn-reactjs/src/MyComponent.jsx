@@ -103,8 +103,17 @@ function MyComponent(){
     // Update array
     const [foods, setFoods] = useState(["Banana", "Apple", "Orange"]);
 
-    
+    function handleAddFood(){
+        const newFood = document.getElementById("foodInput").value;
+        setFoods(f => ([...f, newFood]));
+        document.getElementById("foodInput").value = "";
+    }
 
+    function handleSubmitInput(event){
+        if(event.key === "Enter"){
+            handleAddFood();
+        }
+    }
 
     return (
         <>
@@ -164,6 +173,8 @@ function MyComponent(){
             <h2>List of food</h2>
             <ul>
                 {foods.map((f, i) => (<li key={i}>{f}</li>))}
+                <input type="text" id="foodInput" onKeyDown={handleSubmitInput} />
+                <button onClick={handleAddFood}>Add food</button>
             </ul>
         </>
     )
