@@ -14,7 +14,7 @@ function ToDoList(){
 
     //
     function addTask(){
-        setTask(t => t = [...task, newTask]);
+        setTask(t => [...t, newTask]);
         setNewTask("");
     }
 
