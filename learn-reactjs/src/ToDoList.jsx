@@ -27,7 +27,17 @@ function ToDoList(){
 
     //
     function moveTaskUp(index){
+        if(index > 0){
+            const updateTasks = [...tasks];
+            
+            [updateTasks[index], updateTasks[index - 1]] = 
+            [updateTasks[index - 1], updateTasks[index]];
+            
+            // ["1", "2", "3", ...];
+            // vd: cho index = 1 => ["2", "1"] = ["1", "2"]; index bắt đầu từ vị trí 0;
 
+            setTasks(updateTasks);
+        }
     }
 
     //
