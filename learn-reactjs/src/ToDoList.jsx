@@ -1,5 +1,8 @@
 import React, {useState} from 'react';
 
+import "./todolist.css";
+
+//
 function ToDoList(){
     const [task, setTask] = useState(["Study react js", "Play Bida mai la", "Da Banh"]);
     const [newTask, setNewTask] = useState("");
