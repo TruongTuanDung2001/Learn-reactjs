@@ -11,11 +11,12 @@ function ToDoList(){
 
     //
     function addTask(){
-        setTask(t => [...task, newTask]);
+        setTask(t => t = [...task, newTask]);
+        setNewTask("");
     }
 
     //
-    function deleteTask(){
+    function deleteTask(index){
 
     }
 
@@ -42,7 +43,13 @@ function ToDoList(){
 
             <ol>
                 {task.map((t, i) => 
-                    <li key={i}>{t}</li>
+                    <li key={i}>
+                        <span className='text'>{t}</span>
+
+                        <button className="delete-button" onClick={() => deleteTask(i)}>Delete</button>
+                        <button className="move-button" onClick={() => moveTaskUp(i)}>☝</button>
+                        <button className="move-button" onClick={() => moveTaskDown(i)}>👇</button>
+                    </li>
                 )}
             </ol>
         </div>
