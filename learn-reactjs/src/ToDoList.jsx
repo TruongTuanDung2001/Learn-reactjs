@@ -4,7 +4,7 @@ import "./todolist.css";
 
 //
 function ToDoList(){
-    const [task, setTask] = useState(["Study react js", "Play Bida mai la", "Da Banh"]);
+    const [tasks, setTasks] = useState(["Study react js", "Play Bida mai la", "Da Banh"]);
     const [newTask, setNewTask] = useState("");
 
     //
@@ -14,13 +14,13 @@ function ToDoList(){
 
     //
     function addTask(){
-        setTask(t => [...t, newTask]);
+        setTasks(t => [...t, newTask]);
         setNewTask("");
     }
 
     //
     function deleteTask(index){
-
+        
     }
 
     //
@@ -45,7 +45,7 @@ function ToDoList(){
             </div>
 
             <ol>
-                {task.map((t, i) => 
+                {tasks.map((t, i) => 
                     <li key={i}>
                         <span className='text'>{t}</span>
 
