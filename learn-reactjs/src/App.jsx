@@ -10,6 +10,7 @@ import MyComponent from "./MyComponent.jsx";
 import Counter from "./Counter.jsx";
 import ColorPicker from "./ColorPicker.jsx";
 import MyComponent2 from "./MyComponent2.jsx";
+import MyComponent3 from "./MyComponent3.jsx";
 
 import "./index.css";
 import "./button.css";
@@ -49,6 +50,9 @@ function App() {
       <Card />
       <Card /> */}
 
+      {/* useEffect */}
+        <MyComponent3 />
+
       {/* Props */}
       <Student name="truong tuan dung" age={25} isStudent={true} />
 
@@ -61,7 +65,7 @@ function App() {
 
       <hr />
       <ColorPicker />
-      
+
       <hr />
       <MyComponent />
 
