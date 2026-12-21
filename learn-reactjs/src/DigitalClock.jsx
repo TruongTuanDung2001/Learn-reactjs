@@ -15,6 +15,7 @@ function DigitalClock(){
         }
     }, []);
 
+    //
     function formatTime(){
         let hours = time.getHours();
         let minutes = time.getMinutes();
@@ -23,9 +24,15 @@ function DigitalClock(){
 
         hours =  hours % 12 || 12; // nếu hours chia hết cho 12 thì hours bằng 12, ngược lại bằng chính nó kh gán gì cả, hours từ 0 - 24
 
-        return `${hours}:${minutes}:${seconds} ${meridiem}`;
+        return `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)} ${meridiem}`;
     }
-    
+
+    //
+    function padZero(number){
+        //vd: 07:56:04 thì 07 và 04 là sử lý thêm số 0 trước giá trị thời gian < 10
+        return (number < 10 ? "0" : "") + number;
+    }
+
     //
     return (
         <div className="clock-container">
