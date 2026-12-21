@@ -2,13 +2,35 @@ import react, {useState, useEffect} from 'react';
 import './digitalClock.css';
 
 function DigitalClock(){
+    const [time, setTime] = useState(new Date());
 
+    useEffect(() => {
+        // sau 1s lấy thời gian lại
+        const intervalId = setInterval(() => {
+            setTime(new Date());
+        }, 1000);
 
+        return () => {
+            clearInterval(intervalId);
+        }
+    }, []);
+
+    function formatTime(){
+        let hours = time.getHours();
+        let minutes = time.getMinutes();
+        let seconds = time.getSeconds();
+        const meridiem = hours >= 12 ? "PM" :"AM";
+
+        hours =  hours % 12 || 12; // nếu hours chia hết cho 12 thì hours bằng 12, ngược lại bằng chính nó kh gán gì cả, hours từ 0 - 24
+
+        return `${hours}:${minutes}:${seconds} ${meridiem}`;
+    }
+    
     //
     return (
         <div className="clock-container">
             <div className="clock">
-                <span>00:00:00</span>
+                <span>{formatTime()}</span>
             </div>
         </div>
     )
