@@ -1,11 +1,13 @@
+import React, {useContext} from "react";
+import { UserContext } from "./ComponentA";
 
-function ComponentD(props){
-
+function ComponentD(){
+    const user = useContext(UserContext);
     //
     return (
         <div className="box">
             <h1>Component D</h1>
-            <span>{`Bye ${props.user}`}</span>
+            <span>{`Bye ${user}`}</span>
         </div>
     )
 }
