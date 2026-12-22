@@ -8,9 +8,7 @@ function MyComponent4() {
 
     const renderCount = useRef(0);
     const [count, setCount] = useState(0);
-    console.log(renderCount.current);
-    
-    renderCount.current++;
+    // renderCount.current++;
 
   //
   function handleClick() {
@@ -43,6 +41,18 @@ function MyComponent4() {
     console.log(inputRef.current);
   });
 
+  // 
+  function render(){
+    // setCount(c => c + 1); cái này thì nó sẽ kêu react render lại component nên là nó tăng lên => cập nhật lại giao diện => rederCount (useRef) thay đổi theo
+
+    // nếu để 2 dòng bên dưới thì bấm nút thì log tăng mà giao diện hiển thị renderCount.current vẫn giữ là 0
+
+    // nói chung là nó sẽ thay đổi giá trị nhưng kh render lại component vậy thôi.
+    renderCount.current++;
+    console.log(renderCount.current);
+    
+  }
+
   //
   return (
     <div>
@@ -58,10 +68,40 @@ function MyComponent4() {
 
       {/* set count */}
       <h1>Count: {count}</h1>
-      <button onClick={() => setCount(c => c + 1)}>Increase Count</button>
+      <button onClick={() => {
+        setCount(c => c + 1);
+        render();
+      }}>Increase Count</button>
       <h1>Render count use useRef = {renderCount.current}</h1>
+
     </div>
   );
+
+/*
+  - Giải thích có nghĩa là thằng useRef thì nó sẽ thay đổi giá trị nhưng kh yêu cầu component render lại
+  - Còn thằng useState thì khi nó thay đổi thì react sẽ render lại toàn bộ component đó
+  vd:
+  const [count, setCount] = useState(0);
+    const myRef = useRef(0);
+
+    function handleClick() {
+        myRef.current++; // cái này tăng giá trị không yêu cầu render lại
+        setCount(count + 1); // cái này thay đổi giá trị yêu cầu react render lại component
+    }
+
+    return (
+        <>
+            <h2>Count: {count}</h2>
+            <h2>Ref: {myRef.current}</h2>
+
+            <button onClick={handleClick}>
+                Increase
+            </button>
+        </>
+    );
+
+
+*/
 }
 
 export default MyComponent4;
