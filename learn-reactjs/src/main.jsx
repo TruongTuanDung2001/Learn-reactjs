@@ -5,8 +5,9 @@ import ToDoList from './ToDoList.jsx'
 import DigitalClock from './DigitalClock.jsx'
 import ComponentA from './ComponentA.jsx'
 import MyComponent4 from './MyComponent4.jsx'
+import StopWatch from './StopWatch.jsx'
 
-import './index.css';
+// import './index.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')).render(
     {/* <App /> */}
     {/* { <DigitalClock />} */}
     {/* {<ComponentA />} */}
-    {<MyComponent4 />}
+    {/* {<MyComponent4 />} */}
+    {<StopWatch />}
   </StrictMode>,
 )
